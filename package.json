@@ -1,0 +1,86 @@
+{
+  "name": "mimirapi-mcp",
+  "version": "0.1.1",
+  "private": false,
+  "description": "Local BYO-wallet MCP (Model Context Protocol) stdio bridge to MimirAPI's paid shelf — pay-per-call tools for agents over x402 (USDC on Base). Your key stays on your machine; policy pins (network, asset, per-call price ceiling) run before any payment is signed. No API key, no signup.",
+  "keywords": [
+    "mimirapi",
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "agent",
+    "agentic",
+    "micropayment",
+    "usdc",
+    "base",
+    "pay-per-call",
+    "eip-3009",
+    "wallet",
+    "stdio"
+  ],
+  "license": "MIT",
+  "author": "Latimer Woods Tech",
+  "homepage": "https://mimirapi.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Latimer-Woods-Tech/mimirapi-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Latimer-Woods-Tech/mimirapi-mcp/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "bin": {
+    "mimirapi-mcp": "./dist/cli.js"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --coverage",
+    "lint": "eslint src --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "prepublish": "npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.31.0",
+    "@x402/evm": "^2.19.0",
+    "@x402/fetch": "^2.19.0",
+    "mimirapi": "file:../mimirapi",
+    "viem": "^2.48.11",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@vitest/coverage-v8": "^4.1.8",
+    "eslint": "^8.57.0",
+    "fast-check": "^3.23.0",
+    "tsup": "^8.1.0",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.8"
+  }
+}
